@@ -1,9 +1,4 @@
-/*
-   devices.js  —  FILE RIÊNG cho trang THIẾT BỊ (devices.php)
-*/
-
 // Cac dong bang thiet bi
-// [RIÊNG devices.php]
 function deviceRows(rows) {
     return rows.map(function (device) {
         return `
@@ -37,7 +32,6 @@ function deviceRows(rows) {
 }
 
 // Tim kiem + loc theo tinh trang
-// [RIÊNG devices.php] (history.js và customers.js cũng có filterRows riêng, cùng tên nhưng khác nội dung)
 function filterRows() {
     let searchBox = document.getElementById('searchBox');
     let statusBox = document.getElementById('filterStatus');
@@ -67,7 +61,6 @@ function filterRows() {
 }
 
 // Ten va mau cua tung thao tac kho
-// [RIÊNG devices.php]
 const stockActions = {
     add: ['Nhập thêm', 'green'],
     broken: ['Báo hỏng', 'red'],
@@ -76,7 +69,6 @@ const stockActions = {
 };
 
 // Lich su kho: 8 thao tac gan nhat
-// [RIÊNG devices.php]
 function renderStockLog() {
     let body = document.getElementById('stockLogBody');
 
@@ -104,16 +96,14 @@ function renderStockLog() {
     }).join('');
 }
 
-// Do du lieu vao trang
-// [RIÊNG devices.php] core.render() gọi hàm này
+// Do du lieu vao trang (core.render() gọi hàm này)
 function renderPage() {
     filterRows();
     renderStockLog();
 }
 
 
-// HÀM CHỈ CỦA TRANG THIẾT BỊ — chuyển từ core.js sang  [RIÊNG devices.php]
-// [RIÊNG devices.php] nút "Điều chỉnh kho" trong deviceRows
+// HÀM CHỈ CỦA TRANG THIẾT BỊ — chuyển từ core.js sang devices.php
 // Mo form dieu chinh kho cho mot thiet bi
 function openStockModal(id) {
     let device = data.devices.find(function (d) {
@@ -161,7 +151,7 @@ function openStockModal(id) {
     $('#modalBackdrop').classList.add('show');
 }
 
-// [RIÊNG devices.php] nút "Xóa" trong deviceRows (gọi api action device_delete)
+// nút "Xóa" trong deviceRows (gọi api action device_delete)
 // Xoa thiet bi / nguoi muon (co hoi xac nhan)
 async function deleteItem(type, id) {
     if (type !== 'device') { alert('Quản lý người mượn tại trang Người mượn'); return; }

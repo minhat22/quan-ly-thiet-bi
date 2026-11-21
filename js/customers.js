@@ -1,16 +1,8 @@
-/*
-   customers.js  —  FILE RIÊNG cho trang NGƯỜI MƯỢN (customers.php)
-   RIÊNG của trang này:  danhSach, dangSua, hen, borrowerRows, taiDanhSach,
-       filterRows, suaNguoiMuon, themNguoiMuon, xoaNguoiMuon, bộ xử lý submit, renderPage
-*/
-
 let danhSach = [];     // danh sách người mượn lấy từ server
 let dangSua = null;    // mã người đang được sửa
 let hen = null;        // bộ hẹn giờ cho ô tìm kiếm
 
 // Đổi ký tự đặc biệt để chèn an toàn vào HTML (chống XSS)
-// Các dòng của bảng người mượn
-// [RIÊNG customers.php]
 function borrowerRows(rows) {
     return rows.map(function (nguoi) {
         let chuCai = nguoi.hoTen.trim().split(' ').slice(-2).map(function (tu) {
@@ -38,7 +30,7 @@ function borrowerRows(rows) {
 }
 
 // Lấy danh sách từ server (kèm từ khóa tìm kiếm) rồi vẽ bảng
-// [RIÊNG customers.php] gọi api/borrowers.php?q=...
+// api/borrowers.php?q=...
 async function taiDanhSach() {
     let o = document.getElementById('searchBox');
     let tuKhoa = o ? o.value.trim() : '';
@@ -57,14 +49,12 @@ async function taiDanhSach() {
 }
 
 // Gọi từ ô tìm kiếm: đợi người dùng gõ xong 0,3 giây mới hỏi server
-// [RIÊNG customers.php] (devices.js và history.js cũng có filterRows riêng, cùng tên nhưng khác nội dung)
 function filterRows() {
     clearTimeout(hen);
     hen = setTimeout(taiDanhSach, 300);
 }
 
 // Mở form sửa người mượn
-// [RIÊNG customers.php]
 function suaNguoiMuon(id) {
     let nguoi = danhSach.find(function (n) {
         return Number(n.id) === id;
@@ -107,8 +97,7 @@ function suaNguoiMuon(id) {
     document.getElementById('modalBackdrop').classList.add('show');
 }
 
-// Admin/nhân viên đã đăng nhập có thể thêm người mượn; người mượn không cần tài khoản đăng nhập.
-// [RIÊNG customers.php]
+//Thêm người mượn
 function themNguoiMuon() {
     dangSua = null;
     document.getElementById('modalTitle').textContent = 'Thêm người mượn';
@@ -120,7 +109,6 @@ function themNguoiMuon() {
 }
 
 // Xóa người mượn (server sẽ chặn nếu người này có phiếu mượn)
-// [RIÊNG customers.php]
 async function xoaNguoiMuon(id) {
     if (!confirm('Bạn có chắc muốn xóa người mượn này?')) {
         return;
@@ -135,8 +123,7 @@ async function xoaNguoiMuon(id) {
     }
 }
 
-// Gỡ bộ xử lý form cũ của core.js (đang lưu vào localStorage):
-// thay form bằng một bản sao sạch rồi gắn bộ xử lý mới gọi API
+//Thêm người mượn mới cập nhật lại thông tin trong bảng
 const formCu = document.getElementById('modalForm');
 const form = formCu.cloneNode(true);
 formCu.replaceWith(form);
@@ -164,8 +151,6 @@ form.addEventListener('submit', async function (e) {
     }
 });
 
-// Do du lieu vao trang (core.js goi ham nay trong render)
-// [RIÊNG customers.php] core.render() gọi hàm này
 function renderPage() {
     taiDanhSach();
 }

@@ -1,14 +1,5 @@
-/*
-   core.js  —  FILE DÙNG CHUNG cho 5 trang:
-   main.php, devices.php, customers.php, history.php, observe.php
-   (login.php KHÔNG nạp file này, chỉ nạp api.js)
-   Cách hoạt động:
-     b1 core.js tự gọi reloadData() khi mở trang (cuối file)
-     b2 Tải xong thì gọi render()
-     b3 render() gọi renderPage()  <-- hàm này do FILE RIÊNG của từng trang
-        tự định nghĩa (main.js / devices.js / history.js / observe.js / customers.js)
- */
 
+//    core.js  —  FILE DÙNG CHUNG cho 5 trang:
 // NHÓM 1 — BIẾN TOÀN CỤC + TẢI DỮ LIỆU  [DÙNG CHUNG]
 // Dữ liệu được tải từ MySQL qua API;
 // kho dữ liệu: devices, customer, loans, stockLog, activities, stats

@@ -1,10 +1,4 @@
-/*
-   history.js  —  FILE RIÊNG cho trang PHIẾU MƯỢN (history.php)
-   Nạp sau: api.js, core.js
-*/
-
 // Tim kiem + loc theo trang thai + loc theo khoang ngay muon
-// [RIÊNG history.php] (devices.js và customers.js cũng có filterRows riêng, cùng tên nhưng khác nội dung)
 function filterRows() {
     let searchBox = document.getElementById('searchBox');
     let statusBox = document.getElementById('filterStatus');
@@ -36,7 +30,6 @@ function filterRows() {
 }
 
 // Xoa loc ngay
-// [RIÊNG history.php]
 function clearDateFilter() {
     document.getElementById('fromDate').value = '';
     document.getElementById('toDate').value = '';
@@ -44,16 +37,13 @@ function clearDateFilter() {
 }
 
 // Do du lieu vao trang
-// [RIÊNG history.php] core.render() gọi hàm này
+// core.render() gọi hàm này
 function renderPage() {
     filterRows();
 }
 
-// ==================================================================
-// HÀM CHỈ CỦA TRANG PHIẾU MƯỢN — chuyển từ core.js sang  [RIÊNG history.php]
-// ==================================================================
+// HÀM CHỈ CỦA TRANG PHIẾU MƯỢN — chuyển từ core.js sang history.php
 // Mot dong chon thiet bi trong form phieu muon (thiet bi + so luong)
-// [RIÊNG history.php] một dòng chọn thiết bị + số lượng trong form phiếu
 function loanItemRowHtml() {
     let options = data.devices.map(function (device) {
         let ready = readyCount(device);
@@ -71,7 +61,7 @@ function loanItemRowHtml() {
 }
 
 // Bao ngay khi nguoi dung nhap so luong vuot qua so luong con trong kho
-// [RIÊNG history.php] cảnh báo khi số lượng vượt kho
+// cảnh báo khi số lượng vượt kho
 function checkLoanRowStock(el) {
     const row = el.closest('.loan-item');
     const device = data.devices.find(d => d.id === Number(row.querySelector('[name="itemDevice"]').value));
@@ -85,14 +75,12 @@ function checkLoanRowStock(el) {
     }
 }
 
-// Them mot dong thiet bi vao phieu muon
-// [RIÊNG history.php] nút "＋ Thêm thiết bị" trong form phiếu
+// nút "＋ Thêm thiết bị" trong form phiếu
 function addLoanItemRow() {
     $('#loanItems').insertAdjacentHTML('beforeend', loanItemRowHtml());
 }
 
 // Xoa mot dong thiet bi (phieu phai con it nhat 1 dong)
-// [RIÊNG history.php] nút Xóa dòng thiết bị trong form phiếu
 function removeLoanItemRow(button) {
     if (document.querySelectorAll('#loanItems .loan-item').length <= 1) {
         alert('Phiếu mượn cần ít nhất 1 thiết bị');
@@ -104,7 +92,6 @@ function removeLoanItemRow(button) {
 
 // ===== O CHON NGUOI MUON DANG GO TIM (combobox) =====
 // Bo dau tieng Viet + chu thuong de tim "ngoc" van ra "Ngọc"
-// [RIÊNG history.php]
 function normalizeText(text) {
     return String(text || '')
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -138,7 +125,6 @@ let borrowerShown = [];
 let borrowerSearchBy = 'name';
 
 // Loc danh sach theo chu dang go roi ve lai
-// [RIÊNG history.php]
 function renderBorrowerList(by) {
     const list = document.getElementById('borrowerList');
     if (!list) return;
@@ -264,7 +250,6 @@ document.addEventListener('mousedown', function (e) {
 });
 
 // Xoa / huy phieu muon (co hoi xac nhan)
-// [RIÊNG history.php] nút Xóa chỉ hiện khi currentPage === "loans" (xem fullLoanRows)
 async function deleteLoan(id) {
     let loan = data.loans.find(function (l) {
         return Number(l.id) === Number(id);

@@ -1,4 +1,4 @@
-//mọi lệnh gọi PHP đều đi qua đây (login, core, main, devices, history, observe, customers)
+//mọi lệnh gọi PHP đều đi qua đâY
 async function api(url, method = 'GET', body = null) {
     let response;
 

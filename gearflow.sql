@@ -1,7 +1,5 @@
--- =========================================================
 -- GearFlow - CSDL quản lý mượn thiết bị
 -- MySQL 5.7+ / MariaDB 10.4+
--- =========================================================
 
 CREATE DATABASE IF NOT EXISTS gearflow
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -84,9 +82,8 @@ CREATE TABLE IF NOT EXISTS LichSuKho (
   INDEX idx_ThoiGian (ThoiGian)
 ) ENGINE=InnoDB;
 
--- =========================================================
+
 -- DỮ LIỆU MẪU
--- =========================================================
 
 -- Tài khoản admin (mật khẩu: Gearflowct428)
 INSERT INTO NguoiDung (TenDangNhap, MatKhau, HoTen, VaiTro) VALUES
@@ -121,10 +118,8 @@ INSERT INTO ChiTietPhieu (ID_Phieu, ID_ThietBi, SoLuong) VALUES
 (2, 2, 1),
 (3, 3, 3);
 
--- =========================================================
 -- Cập nhật CSDL gearflow đang chạy: thêm cột Model cho ThietBi
 -- Chạy 1 lần trong phpMyAdmin (tab SQL), KHÔNG mất dữ liệu cũ.
--- =========================================================
 USE gearflow;
 
 -- 1) Thêm cột Model (tạm cho phép rỗng để không lỗi với dữ liệu cũ)

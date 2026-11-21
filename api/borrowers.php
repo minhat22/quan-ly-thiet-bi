@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     json_ok($stmt->fetchAll());
 }
 
-// ===== POST: chỉ Admin được thêm, sửa hoặc xóa hồ sơ người mượn =====
+//  POST: thêm, sửa hoặc xóa hồ sơ người mượn 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_error('Sai phương thức', 405);
 }
@@ -34,7 +34,7 @@ if (!is_array($input)) {
 $action = $input['action'] ?? '';
 $id = (int)($input['id'] ?? 0);
 
-// Thêm người mượn mới (không cần tạo tài khoản đăng nhập)
+// Thêm người mượn mới 
 if ($action === 'create') {
     $hoTen = trim($input['hoTen'] ?? '');
     $donVi = trim($input['donVi'] ?? '');
@@ -46,10 +46,6 @@ if ($action === 'create') {
     $stmt->execute([$hoTen,$donVi,$sdt]);
     json_ok(['id'=>(int)$pdo->lastInsertId()]);
 }
-if ($id <= 0) json_error('Thiếu mã người mượn');
-$stmt = $pdo->prepare('SELECT COUNT(*) FROM NguoiMuon WHERE ID = ?');
-$stmt->execute([$id]);
-if ($stmt->fetchColumn() == 0) json_error('Không tìm thấy người mượn', 404);
 
 //  SỬA 
 if ($action === 'update') {
